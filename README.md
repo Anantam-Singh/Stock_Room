@@ -50,6 +50,11 @@ Stockroom to move the stock.
 
 Two shoppers can't buy the same last item: stock is taken in one database step that fails if there isn't enough.
 
+## Publishing
+
+`render.yaml` sets this app up on [Render](https://render.com) as one service: the server also delivers the website.
+The steps for all three apps are in SurgeOps' `docs/PUBLISHING.md`.
+
 ## Commands
 
 | | |

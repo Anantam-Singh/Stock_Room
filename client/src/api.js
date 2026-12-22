@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5100";
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || (import.meta.env.PROD ? "" : "http://localhost:5100");
 const TOKEN_KEY = "stockroom_token";
 
 export const session = {

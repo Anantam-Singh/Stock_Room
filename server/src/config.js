@@ -13,7 +13,11 @@ const config = {
 
 function validate(names) {
   const missing = names.filter((name) => !config[name]);
-  if (missing.length === 0) return;
+  if (missing.length === 0) {
+    if (process.env.NODE_ENV !== "production" || config.ADMIN_PASSWORD !== "stockroom-demo") return;
+    console.error("Choose your own ADMIN_PASSWORD before publishing: the demo one is in the README.");
+    process.exit(1);
+  }
   console.error(`Missing in Stockroom's server/.env: ${missing.join(", ")}. Run "npm run setup".`);
   process.exit(1);
 }
